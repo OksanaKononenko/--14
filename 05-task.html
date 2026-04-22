@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 05</title>
+</head>
+
+<body>
+    <script>
+        /*
+        Завдання:
+        Внесіть правки до коду. Не змінюючи послідовність інструкцій у функції operation, зробіть так,
+        щоб рядок "Звільнення ресурсів" виводився щоразу, коли запускалася функція operation.
+        */
+
+        // function operation() {
+        //     console.log("Виділення ресурсів");
+        //     return "Результат операції";
+        //     console.log("Звільнення ресурсів");
+        // }
+
+        // operation();
+        // operation();
+        // operation();
+
+
+
+
+        // +   У поточному коді рядок "Звільнення ресурсів" ніколи не виконується, оскільки він розташований після оператора return. Як тільки функція зустрічає return, вона негайно припиняє виконання і повертає значення, тому будь-який код після return не буде виконаний.
+        // Для того щоб рядок "Звільнення ресурсів" виводився щоразу, навіть після оператора return, необхідно використати блок try...finally. У JavaScript блок finally виконується в будь-якому випадку, навіть якщо функція вже повернула результат або виникла помилка.
+
+
+
+function operation() {
+    console.log("Виділення ресурсів");
+
+    try {
+        return "Результат операції";
+    } finally {
+        console.log("Звільнення ресурсів");
+    }
+}
+
+operation();
+operation();
+operation();
+
+// function operation() {
+//             try {
+//                 console.log("Виділення ресурсів");
+//                 return "Результат операції";
+//             } finally {
+//                 // Цей блок виконається обов'язково після завершення блоку try,
+//                 // навіть якщо там спрацював return
+//                 console.log("Звільнення ресурсів");
+//             }
+//         }
+
+//         operation();
+//         operation();
+//         operation();
+
+
+
+</script>
+</body>
+
+</html>

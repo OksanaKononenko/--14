@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01</title>
+</head>
+
+<body>
+    <script>
+        /*
+        Завдання:
+        Внесіть зміни до цього коду. Зробіть так, щоб за наявності помилки під час відновлення об'єкта з JSON-рядка
+        виводилося повідомлення "Помилка читання JSON".
+        */
+
+        // let json = '{"name" : "Ivan", "age" = 20}';
+
+        // let obj = JSON.parse(json);
+        // console.log(obj.name);
+        // console.log(obj.age);
+
+
+
+        //  -------------         + 
+// JSON-рядок містить помилку (використано = замість :), тому метод JSON.parse гарантовано "викине" виключення.
+
+// Щоб програма не "впала" і вивела потрібне повідомлення, ми загорнемо цей процес у конструкцію try...catch.
+
+        let json = '{"name" : "Ivan", "age" = 20}'; // Тут синтаксична помилка в JSON
+
+try {
+    let obj = JSON.parse(json);
+    console.log(obj.name);
+    console.log(obj.age);
+} catch (error) {
+    // Якщо JSON.parse не зможе обробити рядок, виконається цей блок
+    console.log("Помилка читання JSON");
+}
+        
+    </script>
+</body>
+
+</html>
